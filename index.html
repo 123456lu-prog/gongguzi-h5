@@ -27,7 +27,6 @@
   img{display:block;max-width:100%;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;}
 
-  /* ===== 翻页 deck ===== */
   .deck{position:relative;height:100svh;overflow:hidden;}
   .page{
     position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
@@ -56,7 +55,6 @@
   .page.active .craft-item:nth-child(4),
   .page.active .m-card:nth-child(4){animation-delay:.24s;}
 
-  /* ===== Hero ===== */
   .hero{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;}
   .hero-bg{position:absolute;inset:0;z-index:0;}
   .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
@@ -83,7 +81,6 @@
     padding:6px 15px;font-size:12.5px;color:var(--sand-2);letter-spacing:.08em;
   }
 
-  /* ===== 章节通用 ===== */
   .page-body{padding:56px 0 72px;}
   .sec-head{margin-bottom:30px;}
   .sec-index{font-family:"Noto Serif SC",serif;color:var(--gold);font-size:14px;letter-spacing:.3em;font-weight:700;}
@@ -93,7 +90,6 @@
   }
   .sec-lead{margin-top:14px;color:#5C4634;font-size:15px;max-width:560px;}
 
-  /* 返回目录 */
   .back-catalog{
     display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;min-height:44px;
     font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.1em;
@@ -103,7 +99,6 @@
   }
   .back-catalog:hover{background:rgba(200,138,61,.16);transform:translateY(-2px);}
 
-  /* 渊源 */
   .origin{background:var(--sand);}
   .lead-card{
     background:var(--cream);border-left:3px solid var(--red);border-radius:0 16px 16px 0;
@@ -123,7 +118,6 @@
   .tl-body[data-info]{cursor:pointer;border-radius:10px;padding:2px 6px;margin:-2px -6px;}
   .tl-body[data-info]:hover{background:rgba(179,40,30,.08);}
 
-  /* ===== 目录 ===== */
   .catalog{background:var(--ink-2);}
   .catalog-list{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
   .catalog-item{
@@ -145,7 +139,6 @@
   .legend-body p{color:#C9BBA6;font-size:14.5px;}
   .legend-body p + p{margin-top:10px;}
 
-  /* ===== 表演精粹 ===== */
   .craft{background:var(--ink);color:var(--sand);}
   .craft .sec-title{color:var(--cream);}
   .craft .sec-lead{color:#B9A98F;}
@@ -179,7 +172,6 @@
   .craft-photo img{width:100%;height:260px;object-fit:cover;}
   .photo-cap{font-size:12px;color:#8F7F66;margin-top:10px;text-align:center;letter-spacing:.08em;}
 
-  /* ===== 现代传播 ===== */
   .modern{background:var(--sand);}
   .modern-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .m-card{background:var(--cream);border-radius:18px;padding:22px;box-shadow:0 8px 22px rgba(62,44,31,.08);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;}
@@ -198,10 +190,8 @@
   .modern-photo{margin-top:26px;border-radius:20px;overflow:hidden;}
   .modern-photo img{width:100%;height:250px;object-fit:cover;}
 
-  /* ===== 游戏 ===== */
   .game{background:var(--ink-2);}
   .game .sec-title{color:var(--cream);}
-  .game .sec-lead{color:#B9A98F;}
   .game-stage{
     margin-top:24px;background:radial-gradient(circle at 50% 40%,#2B221A 0%,#1A1511 70%);
     border-radius:24px;padding:30px 22px;position:relative;overflow:hidden;
@@ -233,7 +223,6 @@
   .btn-primary{background:var(--red);color:var(--cream);}
   .btn-ghost{background:transparent;color:var(--sand-2);border:1px solid rgba(239,227,204,.35);}
 
-  /* ===== 弹窗 ===== */
   .mask{position:fixed;inset:0;background:rgba(15,12,10,.78);z-index:50;display:none;align-items:center;justify-content:center;padding:24px;}
   .mask.show{display:flex;}
   .panel{background:var(--cream);border-radius:22px;max-width:360px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);}
@@ -251,7 +240,6 @@
   .panel.info .info-img svg{width:100%;height:190px;display:block;background:rgba(200,138,61,.08);}
   .panel.info .close-btn{margin-top:22px;width:100%;}
 
-  /* ===== 档案 / 尾屏 ===== */
   .archive{background:var(--ink);color:var(--sand);}
   .archive-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .arc-item{border:1px solid rgba(200,138,61,.25);border-radius:16px;padding:18px 20px;}
@@ -261,7 +249,6 @@
   .finale p{font-family:"Noto Serif SC",serif;color:var(--sand-2);font-size:clamp(18px,5vw,24px);letter-spacing:.15em;}
   .finale .sub{margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:#8F7F66;letter-spacing:.1em;}
 
-  /* ===== 翻页导航 ===== */
   .dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;}
   .dots button{
     width:10px;height:10px;border-radius:50%;border:none;background:rgba(62,44,31,.3);
@@ -289,8 +276,6 @@
 <body>
 
 <div class="deck">
-
-  <!-- ===== 壹 · Hero ===== -->
   <header class="page active hero" id="p0">
     <div class="hero-bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J5hFb1umMoN9Dlx01WhcSLv4nce" alt="凉州攻鼓子沙漠群舞"></div>
     <div class="hero-inner">
@@ -305,7 +290,6 @@
     </div>
   </header>
 
-  <!-- ===== 目录 ===== -->
   <section class="page catalog" id="p0c">
     <div class="wrap page-body">
       <div class="sec-head">
@@ -343,7 +327,6 @@
     </div>
   </section>
 
-  <!-- ===== 贰 · 渊源 ===== -->
   <section class="page origin" id="p1">
     <div class="wrap page-body">
       <div class="sec-head">
@@ -351,12 +334,10 @@
         <h2 class="sec-title">两千年鼓声，自边塞而来</h2>
         <p class="sec-lead">攻鼓子流传于凉州区四坝镇杨家寨一带，是古代出征乐舞的遗存，所有动作皆体现一个「攻」字。点击时间节点可查看史料补充。</p>
       </div>
-
       <div class="lead-card">
         <p>历史上，四坝镇自汉初至唐、五代，都是北方众多少数民族的居住地；明朝以后，又有山西、江浙等地汉人迁入，此地一直是多民族聚居之地。攻鼓子正是西域乐舞与中原乐舞交融并蓄而生的独特西部鼓舞艺术。</p>
         <p>据专家考证，攻鼓子已有近两千年历史，由汉唐军旅乐舞演变流传到民间，成为凉州社火中耀人眼目的重要节目。</p>
       </div>
-
       <div class="timeline">
         <div class="tl-time">汉代前后</div>
         <div class="tl-axis"><div class="tl-dot"></div></div>
@@ -392,10 +373,9 @@
         <div class="tl-axis"><div class="tl-dot"></div></div>
         <div class="tl-body" data-info="n2008">
           <h3>列入国家级非遗</h3>
-          <p>被国务院公布为第二批国家级非物质文化遗产（传统舞蹈，编号 Ⅲ-42），保护单位为凉州区文化馆。</p>
+          <p>被国务院公布为第二批国家级非物质文化遗产（传统舞蹈，编号 Ⅲ‑42），保护单位为凉州区文化馆。</p>
         </div>
       </div>
-
       <div class="legend">
         <div class="legend-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ScFQbIvMCoHoLJx6JQOcy3lNnYc" alt="古建院落中的攻鼓子表演"></div>
         <div class="legend-body">
@@ -408,7 +388,6 @@
     </div>
   </section>
 
-  <!-- ===== 叁 · 表演 ===== -->
   <section class="page craft" id="p2">
     <div class="wrap page-body">
       <div class="sec-head">
@@ -416,7 +395,6 @@
         <h2 class="sec-title">黑衣红鼓，攻阵如山</h2>
         <p class="sec-lead">表演者皆为男性，两人一对、八人一组，装束剽悍，鼓点铿锵。点击装束卡片与阵形名称，查看详细说明。</p>
       </div>
-
       <div class="craft-grid">
         <div class="craft-item" data-info="hat">
           <div class="craft-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ga6hbOh4BozArKxxb5fcTf4MnTb" alt="攻鼓子黑幞帽、雉翎与纸花头饰"></div>
@@ -447,12 +425,10 @@
           <div class="more">点击查看队列规制</div>
         </div>
       </div>
-
       <div class="formula">
         <h4>基本打法口诀</h4>
         <p>双手胸前画弧线，交错击鼓轮换翻。<br>上步踏地凭脚力，挺胸抬头身不弯。</p>
       </div>
-
       <div class="formation">
         <h4>经典阵形（点击查看动作姿势）</h4>
         <div class="form-tags">
@@ -460,7 +436,6 @@
           <span data-info="denggao">登高望远</span><span data-info="lianhua">套莲花</span><span data-info="guazhen">挂阵</span>
         </div>
       </div>
-
       <div class="craft-photo">
         <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VGTObXlr1oKV44xZxYscUrwEnUe" alt="舞台上的凉州攻鼓子群舞">
       </div>
@@ -469,7 +444,6 @@
     </div>
   </section>
 
-  <!-- ===== 肆 · 现代传播 ===== -->
   <section class="page modern" id="p3">
     <div class="wrap page-body">
       <div class="sec-head">
@@ -477,7 +451,6 @@
         <h2 class="sec-title">老鼓点，打出新舞台</h2>
         <p class="sec-lead">从地域性民俗活动，到有影响力的地域文化 IP——攻鼓子在展示、推介、文旅与校园四条路径上薪火相传，点击卡片查看详情。</p>
       </div>
-
       <div class="modern-grid">
         <div class="m-card" data-info="zhanzhi">
           <span class="tag">非遗 + 展示展演</span>
@@ -504,7 +477,6 @@
           <div class="more">点击查看更多案例</div>
         </div>
       </div>
-
       <div class="honor">
         <div class="honor-item" data-info="shanhua">
           <div class="honor-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 5H4a1 1 0 00-1 1c0 2 1.5 3.5 4 4M17 5h3a1 1 0 011 1c0 2-1.5 3.5-4 4"/></svg></div>
@@ -521,7 +493,6 @@
           </div>
         </div>
       </div>
-
       <div class="modern-photo">
         <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NiDlbcYMPoN9WcxenJFcKMIqnCf" alt="校园里的攻鼓子传习队伍">
       </div>
@@ -530,14 +501,12 @@
     </div>
   </section>
 
-  <!-- ===== 伍 · 游戏 ===== -->
   <section class="page game" id="p4">
     <div class="wrap page-body">
       <div class="sec-head">
         <div class="sec-index">肆 · 互动</div>
         <h2 class="sec-title">你来打一回攻鼓子</h2>
       </div>
-
       <div class="game-stage">
         <div class="game-hud">
           <div>得分 <span class="num" id="score">0</span></div>
@@ -566,7 +535,6 @@
     </div>
   </section>
 
-  <!-- ===== 陆 · 档案 ===== -->
   <section class="page archive" id="p5">
     <div class="wrap page-body">
       <div class="sec-head">
@@ -575,7 +543,7 @@
       </div>
       <div class="archive-grid">
         <div class="arc-item"><div class="k">项目名称</div><div class="v">鼓舞（凉州攻鼓子）</div></div>
-        <div class="arc-item"><div class="k">项目编号</div><div class="v">Ⅲ-42（第二批国家级非遗）</div></div>
+        <div class="arc-item"><div class="k">项目编号</div><div class="v">Ⅲ‑42（第二批国家级非遗）</div></div>
         <div class="arc-item"><div class="k">所属地区</div><div class="v">甘肃省武威市凉州区四坝镇</div></div>
         <div class="arc-item"><div class="k">保护单位</div><div class="v">凉州区文化馆</div></div>
         <div class="arc-item"><div class="k">国家级传承人</div><div class="v">杨门元</div></div>
@@ -588,22 +556,17 @@
       <button class="back-catalog" data-goto="p0c">← 返回目录</button>
     </div>
   </section>
-
 </div>
 
-<!-- 翻页导航 -->
 <nav class="dots" id="dots" aria-label="页面导航"></nav>
 <div class="page-nav">
   <button id="prevBtn" aria-label="上一页">‹</button>
   <button id="nextBtn" aria-label="下一页">›</button>
 </div>
 
-<!-- 真实鼓声采样（取自凉州攻鼓子现场表演录音） -->
 <audio id="hitAudio" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PzJwbThv7o1eXTxevhucvp2fnSb" preload="auto">
-<!-- 真实短鼓乐片段（取自凉州攻鼓子现场表演录音） -->
 <audio id="grooveAudio" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MwZ3bX4Toozp4FxusvCcpcNuntf" preload="auto">
 
-<!-- 资料弹窗 -->
 <div class="mask" id="infoMask">
   <div class="panel info">
     <h3 id="infoTitle"></h3>
@@ -613,7 +576,6 @@
   </div>
 </div>
 
-<!-- 结果弹窗 -->
 <div class="mask" id="mask">
   <div class="panel">
     <div class="sec-index">击鼓战报</div>
@@ -629,14 +591,13 @@
 
 <script>
 (function(){
-  /* ===== 资料弹窗数据 ===== */
   var INFO_MAP={
     hantei:{t:'汉代前后 · 军旅乐舞雏形',b:'<p>攻鼓子最早是古代生活在河西地区的月氏、乌孙等少数民族的鼓乐舞，已有近两千年历史。</p><p>少数民族素来骁勇善战、能歌善舞，专家考证其为汉唐军旅出征乐舞的遗存，动作与气势都来自军阵与祭祀中的出征乐舞。</p>'},
     tangwu:{t:'唐 · 五代 · 多民族乐舞交融',b:'<p>四坝镇自汉初至唐、五代都是北方众多少数民族居住地，多民族乐舞在此长期交融。</p><p>攻鼓子与大唐出征军歌颇有渊源，是西域乐舞与中原乐舞并蓄而生的独特西部鼓舞艺术。</p>'},
     mingdai:{t:'明代以后 · 融入凉州社火',b:'<p>明朝以后，山西、江浙等地汉人迁入，中原民俗与当地乐舞相互结合。</p><p>攻鼓子由此成为凉州社火中耀人眼目的节目。每逢春节闹社火，鼓手走街串巷、围圈攻阵，成为民间节庆的核心表演。</p>'},
     n1986:{t:'1986 年 · 收入民族民间舞蹈集成',b:'<p>攻鼓子被国家文化部、国家民族事务委员会及中国舞蹈家协会联合编纂的《中国民族民间舞蹈集成》一书收录。</p><p>这标志着这一民间技艺得到系统的挖掘、整理与文字记录，为后续传承打下基础。</p>'},
     n1996:{t:'1996 年 · 全国群星艺术节银奖',b:'<p>1996 年 9 月，凉州攻鼓子参加文化部举办的第六届全国群星艺术节民间鼓舞大赛，获得银奖。</p><p>西部鼓魂由此在全国性舞台上崭露头角，让更多人认识到凉州鼓舞的独特魅力。</p>'},
-    n2008:{t:'2008 年 · 列入国家级非遗',b:'<p>2008 年，凉州攻鼓子被国务院公布为第二批国家级非物质文化遗产，项目类别为传统舞蹈，编号 Ⅲ-42。</p><p>保护单位为凉州区文化馆；杨门元被确定为国家级传承人，杨万柱、杨万平被确定为省级传承人。</p>'},
+    n2008:{t:'2008 年 · 列入国家级非遗',b:'<p>2008 年，凉州攻鼓子被国务院公布为第二批国家级非物质文化遗产，项目类别为传统舞蹈，编号 Ⅲ‑42。</p><p>保护单位为凉州区文化馆；杨门元被确定为国家级传承人，杨万柱、杨万平被确定为省级传承人。</p>'},
     hat:{t:'黑幞帽 · 雉翎',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ga6hbOh4BozArKxxb5fcTf4MnTb',cap:'黑幞帽、雉翎与纸花头饰特写',b:'<p>表演者头戴在帽顶两角留孔的黑幞帽，左右两侧各插一根野雉（野鸡）翎，白色扇形纸花插在勒头带的左、中、右三边。</p><p>起势时翎羽与纸花随衣袖一同扬起，剽悍之中带着几分灵动。</p>'},
     dress:{t:'十三太保衣 · 装束部件',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SvipbnBxeoRganxYaZAc4jALnhd',cap:'黑色夸衣、灯笼裤与快靴的上身装束',b:'<p>身穿黑色「十三太保衣」夸衣，袖口、裤脚扎成灯笼状，足蹬黑色快靴；脸上涂厚脂粉，眉毛粗而上翘。</p><p>一身黑衣在当地有沙漠「黑旋风」之誉，舞者一起势，袖子和裤子被风灌满，纸花折扇般展开。</p>'},
     drum:{t:'腰挎红鼓 · 双手握槌',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SQzibEmDqoWWRkx8ejTcvy4qnMh',cap:'腰挎红鼓、双手握槌的道具装束',b:'<p>舞者腰间挎红色鼓子，双手各握一根鼓槌。鼓与舞结合，人和魂交融。</p><p>步伐、速度与鼓点相互配合，一起势便排山倒海、雷霆万钧，尽显将士冲锋陷阵的豪迈气势。</p>'},
@@ -655,7 +616,6 @@
     guwa:{t:'少年鼓娃详情',b:'<p>付泓编导的《凉州鼓娃》获全国青少年美育示范展演银奖。</p><p>武威职业学院《凉州攻鼓子》获甘肃省第二届「黄炎培杯」中华职业教育非遗创新大赛暨非遗职业教育成果展示会一等奖，攻鼓子后继有人。</p>'}
   };
 
-  /* ===== 翻页逻辑 ===== */
   var pages=[].slice.call(document.querySelectorAll('.page'));
   var dotsBox=document.getElementById('dots');
   var prevBtn=document.getElementById('prevBtn');
@@ -687,3 +647,22 @@
   }
   dots[0].classList.add('on');
   prevBtn.disabled=true;
+  prevBtn.addEventListener('click',function(){go(cur-1);});
+  nextBtn.addEventListener('click',function(){go(cur+1);});
+
+  document.addEventListener('click',function(e){
+    var back=e.target.closest('.back-catalog');
+    if(back){
+      var bTarget=document.getElementById(back.getAttribute('data-goto'));
+      if(bTarget){ var bIdx=pages.indexOf(bTarget); if(bIdx>=0) go(bIdx); }
+      return;
+    }
+    var item=e.target.closest('.catalog-item');
+    if(!item) return;
+    var target=document.getElementById(item.getAttribute('data-target'));
+    if(!target) return;
+    var idx=pages.indexOf(target);
+    if(idx>=0) go(idx);
+  });
+
+  document.addEventListener('keydown',function
