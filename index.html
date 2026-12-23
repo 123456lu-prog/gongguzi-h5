@@ -2,667 +2,343 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>凉州攻鼓子 · 武威四坝镇国家级非遗</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23B3281E'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23EFE3CC' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑衣红鼓，鼓阵如山｜凉州攻鼓子</title>
 <style>
-  :root{
-    --ink:#161310;
-    --ink-2:#241E18;
-    --red:#B3281E;
-    --red-2:#D14334;
-    --sand:#EFE3CC;
-    --sand-2:#E4D3B4;
-    --brown:#3E2C1F;
-    --gold:#C88A3D;
-    --cream:#F7EEDD;
-    --maxw:720px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  body{
-    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--ink);color:var(--brown);line-height:1.7;overflow:hidden;
-  }
-  img{display:block;max-width:100%;}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;}
-
-  .deck{position:relative;height:100svh;overflow:hidden;}
-  .page{
-    position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
-    opacity:0;transform:translateY(46px) scale(.97);pointer-events:none;
-    transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);
-    scrollbar-width:none;
-  }
-  .page::-webkit-scrollbar{display:none;}
-  .page.active{opacity:1;transform:none;pointer-events:auto;}
-
-  @keyframes riseIn{
-    from{opacity:0;transform:translateY(22px);}
-    to{opacity:1;transform:translateY(0);}
-  }
-  .page.active .sec-head{animation:riseIn .55s ease both .08s;}
-  .page.active .craft-item,
-  .page.active .m-card,
-  .page.active .honor-item,
-  .page.active .tl-body,
-  .page.active .legend-body,
-  .page.active .archive-grid{animation:riseIn .55s ease both;}
-  .page.active .craft-item:nth-child(2),
-  .page.active .m-card:nth-child(2){animation-delay:.12s;}
-  .page.active .craft-item:nth-child(3),
-  .page.active .m-card:nth-child(3){animation-delay:.18s;}
-  .page.active .craft-item:nth-child(4),
-  .page.active .m-card:nth-child(4){animation-delay:.24s;}
-
-  .hero{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;}
-  .hero-bg{position:absolute;inset:0;z-index:0;}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
-  .hero-bg::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(22,19,16,.55) 0%,rgba(22,19,16,.35) 45%,rgba(22,19,16,.92) 100%);
-  }
-  .hero-inner{position:relative;z-index:2;padding:40px 22px;}
-  .hero-kicker{
-    display:inline-flex;align-items:center;gap:10px;color:var(--sand-2);
-    letter-spacing:.35em;font-size:13px;font-weight:500;margin-bottom:22px;
-  }
-  .hero-kicker::before,.hero-kicker::after{content:"";width:28px;height:1px;background:var(--gold);}
-  .hero h1{
-    font-family:"Noto Serif SC",serif;font-weight:900;color:var(--cream);
-    font-size:clamp(44px,12vw,74px);letter-spacing:.12em;line-height:1.15;
-    text-shadow:0 4px 24px rgba(0,0,0,.5);
-  }
-  .hero h1 .accent{color:var(--red-2);}
-  .hero-sub{margin-top:18px;color:var(--sand);font-size:clamp(14px,3.6vw,17px);letter-spacing:.18em;font-weight:300;}
-  .hero-tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
-  .hero-tags span{
-    border:1px solid rgba(239,227,204,.35);border-radius:999px;
-    padding:6px 15px;font-size:12.5px;color:var(--sand-2);letter-spacing:.08em;
-  }
-
-  .page-body{padding:56px 0 72px;}
-  .sec-head{margin-bottom:30px;}
-  .sec-index{font-family:"Noto Serif SC",serif;color:var(--gold);font-size:14px;letter-spacing:.3em;font-weight:700;}
-  .sec-title{
-    font-family:"Noto Serif SC",serif;font-weight:900;color:var(--ink);
-    font-size:clamp(28px,7vw,36px);letter-spacing:.08em;margin-top:8px;
-  }
-  .sec-lead{margin-top:14px;color:#5C4634;font-size:15px;max-width:560px;}
-
-  .back-catalog{
-    display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;min-height:44px;
-    font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.1em;
-    color:var(--gold);border:1px solid rgba(200,138,61,.4);border-radius:999px;
-    padding:11px 24px;background:rgba(200,138,61,.08);cursor:pointer;margin:30px auto 0;
-    transition:background .2s ease,transform .2s ease;
-  }
-  .back-catalog:hover{background:rgba(200,138,61,.16);transform:translateY(-2px);}
-
-  .origin{background:var(--sand);}
-  .lead-card{
-    background:var(--cream);border-left:3px solid var(--red);border-radius:0 16px 16px 0;
-    padding:22px 24px;margin-bottom:34px;box-shadow:0 8px 24px rgba(62,44,31,.08);
-  }
-  .lead-card p{font-size:15px;color:var(--brown);}
-  .lead-card p + p{margin-top:10px;}
-
-  .timeline{display:grid;grid-template-columns:96px 26px 1fr;row-gap:28px;}
-  .tl-time{font-family:"Noto Serif SC",serif;font-weight:700;color:var(--red);font-size:15px;justify-self:end;align-self:center;text-align:right;}
-  .tl-axis{position:relative;justify-self:center;align-self:stretch;}
-  .tl-axis::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--sand-2);transform:translateX(-50%);}
-  .tl-dot{position:relative;z-index:1;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--cream);margin:6px auto 0;box-shadow:0 0 0 2px var(--red);}
-  .tl-body{padding-left:6px;}
-  .tl-body h3{font-family:"Noto Serif SC",serif;font-size:17px;color:var(--ink);font-weight:700;}
-  .tl-body p{font-size:14px;color:#5C4634;margin-top:4px;}
-  .tl-body[data-info]{cursor:pointer;border-radius:10px;padding:2px 6px;margin:-2px -6px;}
-  .tl-body[data-info]:hover{background:rgba(179,40,30,.08);}
-
-  .catalog{background:var(--ink-2);}
-  .catalog-list{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
-  .catalog-item{
-    display:flex;align-items:center;gap:16px;background:var(--ink);border:1px solid rgba(200,138,61,.22);
-    border-radius:16px;padding:18px 20px;cursor:pointer;transition:border-color .2s ease,transform .2s ease;
-  }
-  .catalog-item:hover{border-color:var(--gold);transform:translateY(-2px);}
-  .c-no{font-family:"Noto Serif SC",serif;color:var(--gold);font-size:22px;font-weight:700;width:26px;text-align:center;}
-  .c-body{display:flex;flex-direction:column;flex:1;}
-  .c-name{font-family:"Noto Serif SC",serif;color:var(--cream);font-size:17px;letter-spacing:.05em;}
-  .c-sub{font-size:13px;color:#B9A98F;margin-top:3px;}
-  .c-arrow{color:var(--gold);font-size:22px;line-height:1;}
-
-  .legend{margin-top:42px;background:var(--ink-2);border-radius:20px;overflow:hidden;}
-  .legend-img{height:230px;overflow:hidden;}
-  .legend-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%;}
-  .legend-body{padding:26px 26px 30px;}
-  .legend-body h3{font-family:"Noto Serif SC",serif;color:var(--cream);font-size:21px;letter-spacing:.1em;margin-bottom:14px;}
-  .legend-body p{color:#C9BBA6;font-size:14.5px;}
-  .legend-body p + p{margin-top:10px;}
-
-  .craft{background:var(--ink);color:var(--sand);}
-  .craft .sec-title{color:var(--cream);}
-  .craft .sec-lead{color:#B9A98F;}
-  .craft-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
-  .craft-item{
-    background:var(--ink-2);border:1px solid rgba(200,138,61,.22);border-radius:16px;padding:18px;cursor:pointer;
-    transition:border-color .2s ease,transform .2s ease;
-  }
-  .craft-item:hover{border-color:rgba(200,138,61,.55);transform:translateY(-2px);}
-  .craft-img{height:150px;border-radius:12px;overflow:hidden;margin-bottom:14px;}
-  .craft-img img{width:100%;height:100%;object-fit:cover;}
-  .craft-item h4{font-family:"Noto Serif SC",serif;font-size:16px;color:var(--cream);margin-bottom:6px;}
-  .craft-item p{font-size:14px;color:#B9A98F;}
-  .craft-item .more{margin-top:10px;font-size:12px;color:var(--gold);letter-spacing:.1em;}
-  .part-list{list-style:none;margin:0;padding:0;}
-  .part-list li{font-size:14px;color:#B9A98F;padding:7px 0;border-bottom:1px dashed rgba(239,227,204,.14);line-height:1.6;}
-  .part-list li:last-child{border-bottom:none;}
-  .part-list b{color:var(--cream);font-weight:600;margin-right:4px;}
-  .formula{margin-top:30px;background:var(--red);border-radius:20px;padding:30px 26px;text-align:center;}
-  .formula h4{font-family:"Noto Serif SC",serif;color:var(--cream);letter-spacing:.2em;font-size:15px;margin-bottom:16px;}
-  .formula p{font-family:"Noto Serif SC",serif;color:var(--cream);font-size:clamp(17px,4.6vw,22px);font-weight:700;line-height:2;letter-spacing:.06em;}
-  .formation{margin-top:26px;}
-  .formation h4{font-family:"Noto Serif SC",serif;color:var(--cream);font-size:16px;margin-bottom:14px;letter-spacing:.1em;}
-  .form-tags{display:flex;flex-wrap:wrap;gap:10px;}
-  .form-tags span{
-    border:1px solid rgba(239,227,204,.3);border-radius:10px;padding:8px 14px;font-size:13px;
-    color:var(--sand-2);cursor:pointer;transition:border-color .2s,background .2s;
-  }
-  .form-tags span:hover{border-color:var(--gold);background:rgba(200,138,61,.15);}
-  .craft-photo{margin-top:30px;border-radius:20px;overflow:hidden;}
-  .craft-photo img{width:100%;height:260px;object-fit:cover;}
-  .photo-cap{font-size:12px;color:#8F7F66;margin-top:10px;text-align:center;letter-spacing:.08em;}
-
-  .modern{background:var(--sand);}
-  .modern-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  .m-card{background:var(--cream);border-radius:18px;padding:22px;box-shadow:0 8px 22px rgba(62,44,31,.08);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;}
-  .m-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(62,44,31,.14);}
-  .m-card .tag{display:inline-block;font-size:12px;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.08em;}
-  .m-card h4{font-family:"Noto Serif SC",serif;font-size:17px;color:var(--ink);margin-bottom:8px;}
-  .m-card p{font-size:14px;color:#5C4634;}
-  .m-card .more{margin-top:10px;font-size:12px;color:var(--red);letter-spacing:.1em;}
-  .honor{margin-top:30px;display:grid;grid-template-columns:1fr;gap:14px;}
-  .honor-item{display:flex;gap:16px;align-items:flex-start;background:var(--ink);border-radius:16px;padding:20px 22px;cursor:pointer;transition:border-color .2s;border:1px solid transparent;}
-  .honor-item:hover{border-color:rgba(200,138,61,.4);}
-  .honor-medal{flex:0 0 46px;height:46px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:var(--cream);}
-  .honor-medal svg{width:24px;height:24px;}
-  .honor-item h4{font-family:"Noto Serif SC",serif;color:var(--cream);font-size:15.5px;}
-  .honor-item p{font-size:13px;color:#B9A98F;margin-top:3px;}
-  .modern-photo{margin-top:26px;border-radius:20px;overflow:hidden;}
-  .modern-photo img{width:100%;height:250px;object-fit:cover;}
-
-  .game{background:var(--ink-2);}
-  .game .sec-title{color:var(--cream);}
-  .game-stage{
-    margin-top:24px;background:radial-gradient(circle at 50% 40%,#2B221A 0%,#1A1511 70%);
-    border-radius:24px;padding:30px 22px;position:relative;overflow:hidden;
-  }
-  .game-hud{display:flex;justify-content:space-between;align-items:center;color:var(--sand-2);font-size:13px;letter-spacing:.08em;}
-  .game-hud .num{font-family:"Noto Serif SC",serif;color:var(--cream);font-size:22px;font-weight:700;}
-  .drums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:22px 0 6px;}
-  .drum-col{position:relative;width:100%;height:210px;}
-  .pad{
-    position:absolute;left:50%;bottom:0;transform:translateX(-50%);
-    width:104px;height:104px;border-radius:50%;cursor:pointer;user-select:none;
-    background:radial-gradient(circle at 50% 38%,#C23A2C 0%,#8E1F17 70%);
-    border:6px solid #5C2A1E;box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 4px 10px rgba(255,255,255,.15);
-    display:flex;align-items:center;justify-content:center;transition:transform .12s ease;
-  }
-  .pad::before{content:"";position:absolute;inset:12px;border-radius:50%;border:2px dashed rgba(247,238,221,.35);}
-  .pad span{font-family:"Noto Serif SC",serif;color:var(--cream);font-size:14px;letter-spacing:.12em;opacity:.9;}
-  .pad.hit{transform:translateX(-50%) scale(.94);}
-  .note{position:absolute;left:50%;width:26px;height:26px;border-radius:50%;z-index:30;background:radial-gradient(circle at 50% 50%,#FFF7E2 0%,#F3BC5E 42%,#C88A3D 72%,rgba(200,138,61,0) 78%);box-shadow:0 0 14px 4px rgba(243,188,94,.8),0 0 30px 10px rgba(200,138,61,.3);transform:translate(-50%,-50%);}
-  .judge{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-family:"Noto Serif SC",serif;font-weight:700;font-size:22px;letter-spacing:.1em;opacity:0;}
-  .judge.perfect{color:var(--gold);}
-  .judge.good{color:var(--red-2);}
-  .game-actions{display:flex;gap:14px;justify-content:center;margin-top:22px;flex-wrap:wrap;}
-  .btn{
-    font-family:"Noto Serif SC",serif;letter-spacing:.15em;font-size:15px;font-weight:700;
-    border:none;border-radius:999px;padding:13px 30px;cursor:pointer;transition:transform .15s ease;
-  }
-  .btn:active{transform:scale(.96);}
-  .btn-primary{background:var(--red);color:var(--cream);}
-  .btn-ghost{background:transparent;color:var(--sand-2);border:1px solid rgba(239,227,204,.35);}
-
-  .mask{position:fixed;inset:0;background:rgba(15,12,10,.78);z-index:50;display:none;align-items:center;justify-content:center;padding:24px;}
-  .mask.show{display:flex;}
-  .panel{background:var(--cream);border-radius:22px;max-width:360px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);}
-  .panel .rank{font-family:"Noto Serif SC",serif;color:var(--red);font-size:26px;font-weight:900;letter-spacing:.1em;margin:10px 0;}
-  .panel p{font-size:14px;color:#5C4634;}
-  .panel .score{font-family:"Noto Serif SC",serif;font-size:20px;color:var(--ink);margin:14px 0;}
-  .panel-actions{display:flex;flex-direction:column;gap:12px;align-items:center;}
-  .panel .btn-ghost{color:var(--ink);border-color:rgba(92,70,52,.35);}
-  .panel.info{text-align:left;max-width:400px;max-height:70svh;overflow-y:auto;}
-  .panel.info h3{font-family:"Noto Serif SC",serif;color:var(--ink);font-size:20px;margin-bottom:14px;letter-spacing:.06em;}
-  .panel.info .info-body{font-size:14.5px;color:#4A3826;line-height:1.85;}
-  .panel.info .info-body p + p{margin-top:10px;}
-  .panel.info .info-img{border-radius:12px;overflow:hidden;margin-bottom:14px;}
-  .panel.info .info-img img{width:100%;height:190px;object-fit:cover;display:block;}
-  .panel.info .info-img svg{width:100%;height:190px;display:block;background:rgba(200,138,61,.08);}
-  .panel.info .close-btn{margin-top:22px;width:100%;}
-
-  .archive{background:var(--ink);color:var(--sand);}
-  .archive-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  .arc-item{border:1px solid rgba(200,138,61,.25);border-radius:16px;padding:18px 20px;}
-  .arc-item .k{font-size:12px;color:var(--gold);letter-spacing:.15em;margin-bottom:6px;}
-  .arc-item .v{font-size:14.5px;color:var(--cream);}
-  .finale{text-align:center;padding:56px 22px 40px;}
-  .finale p{font-family:"Noto Serif SC",serif;color:var(--sand-2);font-size:clamp(18px,5vw,24px);letter-spacing:.15em;}
-  .finale .sub{margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:#8F7F66;letter-spacing:.1em;}
-
-  .dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;}
-  .dots button{
-    width:10px;height:10px;border-radius:50%;border:none;background:rgba(62,44,31,.3);
-    cursor:pointer;padding:0;transition:background .2s,transform .2s;
-  }
-  .dots button.on{background:var(--red-2);transform:scale(1.35);}
-  .page-nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:12px;}
-  .page-nav button{
-    width:42px;height:42px;border-radius:50%;border:1px solid rgba(239,227,204,.3);
-    background:rgba(22,19,16,.5);color:var(--sand-2);cursor:pointer;font-size:18px;line-height:1;
-  }
-  .page-nav button:disabled{opacity:.3;cursor:default;}
-
-  @media (max-width:560px){
-    .page-body{padding:44px 0 80px;}
-    .timeline{grid-template-columns:74px 22px 1fr;row-gap:24px;}
-    .craft-grid,.modern-grid{grid-template-columns:1fr;}
-    .dots{right:10px;gap:12px;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important;}
-  }
+:root{
+  --ink:#120b08;
+  --red:#8c1410;
+  --deep:#3b0907;
+  --gold:#e8b94a;
+  --paper:#f6ecd7;
+  --muted:#cbb993;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--paper);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+#stage{position:relative;width:100%;height:100%;overflow:hidden;background:
+  radial-gradient(circle at 50% 30%, rgba(140,20,16,.35), transparent 55%),
+  linear-gradient(180deg,#1a0d09,#070403)}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;opacity:0;pointer-events:none;transition:opacity .55s ease;transform:scale(1.02)}
+.page.active{opacity:1;pointer-events:auto;transform:scale(1)}
+.cover{text-align:center}
+.cover .seal{width:86px;height:86px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;margin:0 auto 28px;color:var(--gold);font-size:30px;letter-spacing:4px}
+.cover h1{font-size:clamp(28px,6vw,52px);letter-spacing:8px;color:var(--gold);font-weight:800}
+.cover .sub{margin-top:18px;color:var(--muted);letter-spacing:6px;font-size:15px}
+.cover .line{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto}
+.kicker{font-size:13px;letter-spacing:6px;color:var(--gold);margin-bottom:18px}
+h2.title{font-size:clamp(24px,5vw,38px);letter-spacing:6px;margin-bottom:22px;text-align:center}
+.card{width:min(680px,100%);background:rgba(255,255,255,.045);border:1px solid rgba(232,185,74,.22);border-radius:16px;padding:22px}
+.card p{line-height:1.9;color:#e7dcc6;font-size:15px}
+.toc{width:min(560px,100%);display:flex;flex-direction:column;gap:14px}
+.toc-item{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border:1px solid rgba(232,185,74,.25);border-radius:14px;background:rgba(140,20,16,.18);cursor:pointer;transition:.25s}
+.toc-item:hover{border-color:var(--gold);transform:translateX(4px)}
+.toc-item span{color:var(--muted);font-size:13px}
+.toc-item b{color:var(--gold);font-size:20px;letter-spacing:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:min(760px,100%)}
+.clickable{cursor:pointer}
+.clickable:hover{border-color:var(--gold)}
+.tag{display:inline-block;font-size:12px;color:var(--deep);background:var(--gold);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.btn{border:1px solid var(--gold);background:linear-gradient(180deg,#a0211a,#6f0f0b);color:#fff;border-radius:999px;padding:12px 26px;font-size:15px;letter-spacing:2px;cursor:pointer;margin-top:18px}
+.btn.ghost{background:transparent;color:var(--gold)}
+.nav{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:18px;z-index:20}
+.nav button{background:rgba(0,0,0,.45);border:1px solid rgba(232,185,74,.4);color:var(--gold);border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer}
+.dots{position:absolute;bottom:70px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:20}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(232,185,74,.25);cursor:pointer}
+.dot.on{background:var(--gold)}
+/* 小游戏 */
+.game-wrap{width:min(720px,100%);text-align:center}
+.hud{display:flex;justify-content:space-around;margin-bottom:14px;color:var(--gold);font-size:15px;letter-spacing:1px}
+.arena{position:relative;height:360px;border-radius:18px;border:1px solid rgba(232,185,74,.25);background:
+  radial-gradient(circle at 50% 80%, rgba(140,20,16,.4), transparent 60%), rgba(255,255,255,.03);overflow:hidden}
+.drum{position:absolute;bottom:34px;width:110px;height:110px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:800;letter-spacing:2px;background:radial-gradient(circle,#3b0907,#1a0504);cursor:pointer;user-select:none}
+.drum::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(232,185,74,.55)}
+.d1{left:12%}.d2{left:50%;transform:translateX(-50%)}.d3{right:12%}
+#light{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff,var(--gold));box-shadow:0 0 18px var(--gold);top:0;left:50%;transform:translateX(-50%);z-index:99;display:none;pointer-events:none}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(7,4,3,.72);z-index:100;text-align:center;padding:20px}
+.overlay h3{color:var(--gold);font-size:26px;letter-spacing:4px;margin-bottom:12px}
+.overlay p{color:var(--muted);margin-bottom:16px}
+/* 弹窗 */
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:24px}
+.modal.show{display:flex}
+.modal-box{width:min(520px,100%);background:#1c100b;border:1px solid var(--gold);border-radius:16px;padding:24px;position:relative}
+.modal-box h3{color:var(--gold);margin-bottom:12px;letter-spacing:2px}
+.modal-box p{line-height:1.8;color:#e7dcc6}
+.close{position:absolute;right:14px;top:10px;color:var(--muted);font-size:24px;cursor:pointer;background:none;border:none}
+.toast{position:absolute;top:18%;left:50%;transform:translateX(-50%);color:var(--gold);font-size:22px;font-weight:800;letter-spacing:3px;z-index:300;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
+<div id="stage">
 
-<div class="deck">
-  <header class="page active hero" id="p0">
-    <div class="hero-bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J5hFb1umMoN9Dlx01WhcSLv4nce" alt="凉州攻鼓子沙漠群舞"></div>
-    <div class="hero-inner">
-      <div class="hero-kicker">武威市凉州区四坝镇</div>
-      <h1>凉州<span class="accent">攻鼓子</span></h1>
-      <p class="hero-sub">千年边塞鼓魂 · 国家级非物质文化遗产</p>
-      <div class="hero-tags">
-        <span>汉唐军旅乐舞遗存</span>
-        <span>西域与中原乐舞交融</span>
-        <span>沙漠「黑旋风」</span>
-      </div>
-    </div>
-  </header>
+  <!-- 封面 -->
+  <section class="page cover active">
+    <div class="seal">鼓</div>
+    <h1>黑衣红鼓<br>鼓阵如山</h1>
+    <div class="line"></div>
+    <div class="sub">凉州攻鼓子 · 手机 H5</div>
+    <button class="btn" onclick="go(1)">进入篇章</button>
+  </section>
 
-  <section class="page catalog" id="p0c">
-    <div class="wrap page-body">
-      <div class="sec-head">
-        <div class="sec-index">目录</div>
-        <h2 class="sec-title">篇章导览</h2>
-        <p class="sec-lead">点击章节条目，直接进入对应内容。</p>
-      </div>
-      <div class="catalog-list">
-        <div class="catalog-item" data-target="p1">
-          <span class="c-no">壹</span>
-          <span class="c-body"><span class="c-name">渊源</span><span class="c-sub">两千年鼓声，自边塞而来</span></span>
-          <span class="c-arrow">›</span>
-        </div>
-        <div class="catalog-item" data-target="p2">
-          <span class="c-no">贰</span>
-          <span class="c-body"><span class="c-name">表演</span><span class="c-sub">黑衣红鼓，攻阵如山</span></span>
-          <span class="c-arrow">›</span>
-        </div>
-        <div class="catalog-item" data-target="p3">
-          <span class="c-no">叁</span>
-          <span class="c-body"><span class="c-name">新生</span><span class="c-sub">老鼓点，打出新舞台</span></span>
-          <span class="c-arrow">›</span>
-        </div>
-        <div class="catalog-item" data-target="p4">
-          <span class="c-no">肆</span>
-          <span class="c-body"><span class="c-name">互动</span><span class="c-sub">你来打一回攻鼓子</span></span>
-          <span class="c-arrow">›</span>
-        </div>
-        <div class="catalog-item" data-target="p5">
-          <span class="c-no">伍</span>
-          <span class="c-body"><span class="c-name">档案</span><span class="c-sub">项目档案与非遗信息</span></span>
-          <span class="c-arrow">›</span>
-        </div>
-      </div>
+  <!-- 目录 -->
+  <section class="page">
+    <div class="kicker">CONTENTS</div>
+    <h2 class="title">篇章导览</h2>
+    <div class="toc">
+      <div class="toc-item" onclick="go(2)"><b>壹 · 千年鼓韵</b><span>历史渊源</span></div>
+      <div class="toc-item" onclick="go(3)"><b>贰 · 武士装束</b><span>黑衣红鼓</span></div>
+      <div class="toc-item" onclick="go(4)"><b>叁 · 鼓阵如山</b><span>经典阵形</span></div>
+      <div class="toc-item" onclick="go(5)"><b>肆 · 三鼓点</b><span>互动小游戏</span></div>
+      <div class="toc-item" onclick="go(6)"><b>伍 · 传承档案</b><span>守护与新生</span></div>
     </div>
   </section>
 
-  <section class="page origin" id="p1">
-    <div class="wrap page-body">
-      <div class="sec-head">
-        <div class="sec-index">壹 · 渊源</div>
-        <h2 class="sec-title">两千年鼓声，自边塞而来</h2>
-        <p class="sec-lead">攻鼓子流传于凉州区四坝镇杨家寨一带，是古代出征乐舞的遗存，所有动作皆体现一个「攻」字。点击时间节点可查看史料补充。</p>
+  <!-- 历史 -->
+  <section class="page">
+    <div class="kicker">壹</div>
+    <h2 class="title">千年鼓韵</h2>
+    <div class="card">
+      <p>凉州攻鼓子流传于甘肃武威凉州一带，以雄浑的鼓点、威武的气势著称。表演者黑衣裹身、红鼓贴身，鼓阵开合如山岳推进，是河西民间鼓舞中极具辨识度的代表。</p>
+    </div>
+    <button class="btn ghost" onclick="go(1)">返回目录</button>
+  </section>
+
+  <!-- 装束 -->
+  <section class="page">
+    <div class="kicker">贰</div>
+    <h2 class="title">武士装束</h2>
+    <div class="grid2">
+      <div class="card clickable" onclick="openModal('帽饰','黑巾裹首，英气利落，与整体黑衣红鼓形成对比。')"><span class="tag">01</span><p>帽饰</p></div>
+      <div class="card clickable" onclick="openModal('十三太保衣','黑衣劲装，便于腾挪击打，呈现古代武士风貌。')"><span class="tag">02</span><p>十三太保衣</p></div>
+      <div class="card clickable" onclick="openModal('灯笼裤','裤型宽松，踏步转身时富有动势。')"><span class="tag">03</span><p>灯笼裤</p></div>
+      <div class="card clickable" onclick="openModal('快靴','轻便合脚，支撑快速走位与阵形变换。')"><span class="tag">04</span><p>快靴</p></div>
+      <div class="card clickable" onclick="openModal('妆容','眉眼有神，强化威武肃穆的舞台气质。')"><span class="tag">05</span><p>妆容</p></div>
+      <div class="card clickable" onclick="openModal('腰鼓','红鼓贴身，鼓声沉雄，是全舞核心。')"><span class="tag">06</span><p>腰鼓</p></div>
+      <div class="card clickable" onclick="openModal('鼓槌','双手交替攻鼓，节奏铿锵，动作干脆有力。')"><span class="tag">07</span><p>鼓槌</p></div>
+    </div>
+    <button class="btn ghost" onclick="go(1)">返回目录</button>
+  </section>
+
+  <!-- 阵形 -->
+  <section class="page">
+    <div class="kicker">叁</div>
+    <h2 class="title">鼓阵如山</h2>
+    <div class="grid2">
+      <div class="card clickable" onclick="openModal('一字长阵','鼓队列开，鼓声齐起，如阵线横展。')"><span class="tag">阵形 A</span><p>一字长阵</p></div>
+      <div class="card clickable" onclick="openModal('合围阵','队伍向内收拢，层层围合，气势收紧。')"><span class="tag">阵形 B</span><p>合围阵</p></div>
+      <div class="card clickable" onclick="openModal('冲锋阵','鼓点加速，队列向前推进，如山洪奔涌。')"><span class="tag">阵形 C</span><p>冲锋阵</p></div>
+    </div>
+    <button class="btn ghost" onclick="go(1)">返回目录</button>
+  </section>
+
+  <!-- 小游戏：保留板块，无使用说明 -->
+  <section class="page">
+    <div class="kicker">肆</div>
+    <h2 class="title">三鼓点</h2>
+    <div class="game-wrap">
+      <div class="hud">
+        <div>得分：<span id="score">0</span></div>
+        <div>连击：<span id="combo">0</span></div>
+        <div>剩余：<span id="time">20</span>s</div>
       </div>
-      <div class="lead-card">
-        <p>历史上，四坝镇自汉初至唐、五代，都是北方众多少数民族的居住地；明朝以后，又有山西、江浙等地汉人迁入，此地一直是多民族聚居之地。攻鼓子正是西域乐舞与中原乐舞交融并蓄而生的独特西部鼓舞艺术。</p>
-        <p>据专家考证，攻鼓子已有近两千年历史，由汉唐军旅乐舞演变流传到民间，成为凉州社火中耀人眼目的重要节目。</p>
-      </div>
-      <div class="timeline">
-        <div class="tl-time">汉代前后</div>
-        <div class="tl-axis"><div class="tl-dot"></div></div>
-        <div class="tl-body" data-info="hantei">
-          <h3>军旅乐舞雏形</h3>
-          <p>河西地区游牧民族骁勇善战、能歌善舞，出征乐舞在军阵与祭祀中流传，攻鼓子的动作与气势由此发端。</p>
-        </div>
-        <div class="tl-time">唐 · 五代</div>
-        <div class="tl-axis"><div class="tl-dot"></div></div>
-        <div class="tl-body" data-info="tangwu">
-          <h3>多民族乐舞交融</h3>
-          <p>四坝一带民族聚居，边塞文化与军旅文化交织，鼓乐舞姿在往来融合中逐渐成型，与大唐军歌颇有渊源。</p>
-        </div>
-        <div class="tl-time">明代以后</div>
-        <div class="tl-axis"><div class="tl-dot"></div></div>
-        <div class="tl-body" data-info="mingdai">
-          <h3>融入凉州社火</h3>
-          <p>汉人迁入带来中原民俗，攻鼓子进入春节社火队伍，走街串巷、围圈攻阵，成为民间节庆的核心表演。</p>
-        </div>
-        <div class="tl-time">1986 年</div>
-        <div class="tl-axis"><div class="tl-dot"></div></div>
-        <div class="tl-body" data-info="n1986">
-          <h3>收入民族民间舞蹈集成</h3>
-          <p>被国家文化部、国家民委及中国舞蹈家协会联合编纂的《中国民族民间舞蹈集成》收录，进入系统整理与记录。</p>
-        </div>
-        <div class="tl-time">1996 年</div>
-        <div class="tl-axis"><div class="tl-dot"></div></div>
-        <div class="tl-body" data-info="n1996">
-          <h3>全国群星艺术节银奖</h3>
-          <p>参加文化部举办的第六届全国群星艺术节民间鼓舞大赛，获得银奖，西部鼓魂登上全国舞台。</p>
-        </div>
-        <div class="tl-time">2008 年</div>
-        <div class="tl-axis"><div class="tl-dot"></div></div>
-        <div class="tl-body" data-info="n2008">
-          <h3>列入国家级非遗</h3>
-          <p>被国务院公布为第二批国家级非物质文化遗产（传统舞蹈，编号 Ⅲ‑42），保护单位为凉州区文化馆。</p>
+      <div class="arena" id="arena">
+        <div id="light"></div>
+        <div class="drum d1" data-d="0" onclick="hit(0)">左鼓</div>
+        <div class="drum d2" data-d="1" onclick="hit(1)">中鼓</div>
+        <div class="drum d3" data-d="2" onclick="hit(2)">右鼓</div>
+        <div class="overlay" id="overlay">
+          <h3 id="ovTitle">准备落鼓</h3>
+          <p id="ovText">光点落到鼓面时敲响对应鼓</p>
+          <button class="btn" id="startBtn" onclick="startGame()">开始</button>
         </div>
       </div>
-      <div class="legend">
-        <div class="legend-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ScFQbIvMCoHoLJx6JQOcy3lNnYc" alt="古建院落中的攻鼓子表演"></div>
-        <div class="legend-body">
-          <h3>传说 · 藏兵于鼓，破阵而攻</h3>
-          <p>相传古时城寨被围困、兵困粮尽，汉军一员大将急中生智，挑选精兵强将装扮成社火鼓手，把兵器藏入鼓内，混入城内。</p>
-          <p>队伍麻痹敌人之后，里应外合、出其不意地攻破城池。为纪念阵亡将士、鼓舞士气，这种舞蹈形式便被称为「攻鼓子」，并渐渐演变为西北颇具代表性的民间鼓乐舞蹈。</p>
-        </div>
-      </div>
-      <button class="back-catalog" data-goto="p0c">← 返回目录</button>
+      <button class="btn ghost" onclick="quitGame()">退出小游戏</button>
     </div>
   </section>
 
-  <section class="page craft" id="p2">
-    <div class="wrap page-body">
-      <div class="sec-head">
-        <div class="sec-index">贰 · 表演</div>
-        <h2 class="sec-title">黑衣红鼓，攻阵如山</h2>
-        <p class="sec-lead">表演者皆为男性，两人一对、八人一组，装束剽悍，鼓点铿锵。点击装束卡片与阵形名称，查看详细说明。</p>
-      </div>
-      <div class="craft-grid">
-        <div class="craft-item" data-info="hat">
-          <div class="craft-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ga6hbOh4BozArKxxb5fcTf4MnTb" alt="攻鼓子黑幞帽、雉翎与纸花头饰"></div>
-          <h4>黑幞帽 · 雉翎</h4>
-          <p>头戴黑幞帽，左右两侧各插一根野鸡翎，帽边插扇形白纸花，起势时纸花与衣袖一同扬起。</p>
-          <div class="more">点击查看装束细节</div>
-        </div>
-        <div class="craft-item dress-part" data-info="dress">
-          <h4>十三太保衣 · 装束部件</h4>
-          <ul class="part-list">
-            <li><b>夸衣</b>：黑色「十三太保衣」，白扣斜襟，袖口利落剽悍。</li>
-            <li><b>灯笼裤</b>：裤脚扎成灯笼状，马步展开时随势摆动。</li>
-            <li><b>快靴</b>：足蹬黑色快靴，鞋头饰有红绒球。</li>
-            <li><b>妆容</b>：脸涂厚脂粉，眉毛粗而上翘。</li>
-          </ul>
-          <div class="more">点击查看装束细节</div>
-        </div>
-        <div class="craft-item" data-info="drum">
-          <div class="craft-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SQzibEmDqoWWRkx8ejTcvy4qnMh" alt="腰挎红鼓、双手握鼓槌的攻鼓手"></div>
-          <h4>腰挎红鼓 · 双手握槌</h4>
-          <p>腰间挎红色鼓子，双手各握鼓槌，鼓与舞结合，人和魂交融，一势起便排山倒海、雷霆万钧。</p>
-          <div class="more">点击查看道具说明</div>
-        </div>
-        <div class="craft-item" data-info="group">
-          <div class="craft-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NKJXbcjFQoHte8xPCIIcBlaknzf" alt="两人一对、列阵进退的攻鼓子队伍"></div>
-          <h4>两人一对 · 八人一组</h4>
-          <p>两人一对、八人一组进退周旋，阵形开合有序，鼓声步伐相互配合，有将士冲锋陷阵的豪迈气势。</p>
-          <div class="more">点击查看队列规制</div>
-        </div>
-      </div>
-      <div class="formula">
-        <h4>基本打法口诀</h4>
-        <p>双手胸前画弧线，交错击鼓轮换翻。<br>上步踏地凭脚力，挺胸抬头身不弯。</p>
-      </div>
-      <div class="formation">
-        <h4>经典阵形（点击查看动作姿势）</h4>
-        <div class="form-tags">
-          <span data-info="liangzu">两足对垒</span><span data-info="zhanshi">展示三军</span><span data-info="menghou">四门斗敌</span>
-          <span data-info="denggao">登高望远</span><span data-info="lianhua">套莲花</span><span data-info="guazhen">挂阵</span>
-        </div>
-      </div>
-      <div class="craft-photo">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VGTObXlr1oKV44xZxYscUrwEnUe" alt="舞台上的凉州攻鼓子群舞">
-      </div>
-      <p class="photo-cap">舞台化呈现的攻鼓子：黑衣红鼓，黄绸翻飞（图源：武威市文化部门公开报道）</p>
-      <button class="back-catalog" data-goto="p0c">← 返回目录</button>
+  <!-- 传承 -->
+  <section class="page">
+    <div class="kicker">伍</div>
+    <h2 class="title">传承档案</h2>
+    <div class="card">
+      <p>从乡野社火到舞台展演，攻鼓子依靠一代代艺人传习。记录鼓点、装束、阵形与口述故事，让这份河西鼓声继续被听见、被记住。</p>
     </div>
+    <button class="btn ghost" onclick="go(1)">返回目录</button>
   </section>
 
-  <section class="page modern" id="p3">
-    <div class="wrap page-body">
-      <div class="sec-head">
-        <div class="sec-index">叁 · 新生</div>
-        <h2 class="sec-title">老鼓点，打出新舞台</h2>
-        <p class="sec-lead">从地域性民俗活动，到有影响力的地域文化 IP——攻鼓子在展示、推介、文旅与校园四条路径上薪火相传，点击卡片查看详情。</p>
-      </div>
-      <div class="modern-grid">
-        <div class="m-card" data-info="zhanzhi">
-          <span class="tag">非遗 + 展示展演</span>
-          <h4>传统技艺现代表达</h4>
-          <p>以四坝攻鼓子为素材，将现代元素与传统文化有机结合，由攻鼓子艺术团为演出班底，用现代舞台艺术为非遗赋能。</p>
-          <div class="more">点击查看更多案例</div>
-        </div>
-        <div class="m-card" data-info="tuijie">
-          <span class="tag">非遗 + 社会推介</span>
-          <h4>走出去，被看见</h4>
-          <p>赴陕西、成都、淮阳、新疆等地参加非遗日展演、中国成都国际非遗节开幕式及天府大巡游等活动；借力纪录片、直播扩大影响。</p>
-          <div class="more">点击查看更多案例</div>
-        </div>
-        <div class="m-card" data-info="wenlv">
-          <span class="tag">非遗 + 文化旅游</span>
-          <h4>鼓点引流武威</h4>
-          <p>走进白塔寺、沙漠公园等景区，赴省内高校与景区巡演推介武威，探索文化价值向经济价值转化，让听到「凉州攻鼓子」便想到武威。</p>
-          <div class="more">点击查看更多案例</div>
-        </div>
-        <div class="m-card" data-info="xiaoyuan">
-          <span class="tag">非遗 + 学校传播</span>
-          <h4>师徒制 + 校园传承</h4>
-          <p>开办弟子班，以「职业院校专业培养 + 中小学兴趣培养」双轨机制组建少年攻鼓子队，由国家级、省级传承人教授技艺。</p>
-          <div class="more">点击查看更多案例</div>
-        </div>
-      </div>
-      <div class="honor">
-        <div class="honor-item" data-info="shanhua">
-          <div class="honor-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 5H4a1 1 0 00-1 1c0 2 1.5 3.5 4 4M17 5h3a1 1 0 011 1c0 2-1.5 3.5-4 4"/></svg></div>
-          <div>
-            <h4>第十五届中国民间文艺山花奖</h4>
-            <p>广场舞《凉州攻鼓子》获「优秀民间艺术表演作品」大奖，是武威市第一次获得的全国性文艺大奖。</p>
-          </div>
-        </div>
-        <div class="honor-item" data-info="guwa">
-          <div class="honor-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1L12 3z"/></svg></div>
-          <div>
-            <h4>少年鼓娃 · 美育获奖</h4>
-            <p>《凉州鼓娃》获全国青少年美育示范展演银奖；武威职业学院《凉州攻鼓子》获甘肃省「黄炎培杯」非遗创新大赛一等奖。</p>
-          </div>
-        </div>
-      </div>
-      <div class="modern-photo">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NiDlbcYMPoN9WcxenJFcKMIqnCf" alt="校园里的攻鼓子传习队伍">
-      </div>
-      <p class="photo-cap">进校园传习：少年鼓手列队操练，老技艺在新一代身上接续（图源：甘肃文联网公开报道）</p>
-      <button class="back-catalog" data-goto="p0c">← 返回目录</button>
-    </div>
-  </section>
+  <div class="toast" id="toast"></div>
 
-  <section class="page game" id="p4">
-    <div class="wrap page-body">
-      <div class="sec-head">
-        <div class="sec-index">肆 · 互动</div>
-        <h2 class="sec-title">你来打一回攻鼓子</h2>
-      </div>
-      <div class="game-stage">
-        <div class="game-hud">
-          <div>得分 <span class="num" id="score">0</span></div>
-          <div>连击 <span class="num" id="combo">0</span></div>
-          <div>剩余 <span class="num" id="time">40</span>s</div>
-        </div>
-        <div class="judge" id="judge"></div>
-        <div class="drums">
-          <div class="drum-col" data-lane="L">
-            <button type="button" class="pad" data-pad="L"><span>左鼓</span></button>
-          </div>
-          <div class="drum-col" data-lane="C">
-            <button type="button" class="pad" data-pad="C"><span>中鼓</span></button>
-          </div>
-          <div class="drum-col" data-lane="R">
-            <button type="button" class="pad" data-pad="R"><span>右鼓</span></button>
-          </div>
-        </div>
-        <div class="game-actions">
-          <button class="btn btn-primary" id="startBtn">开始击鼓</button>
-          <button class="btn btn-ghost" id="resetBtn">重新开始</button>
-          <button class="btn btn-ghost" id="quitBtn">退出</button>
-        </div>
-      </div>
-      <button class="back-catalog" data-goto="p0c">← 返回目录</button>
-    </div>
-  </section>
-
-  <section class="page archive" id="p5">
-    <div class="wrap page-body">
-      <div class="sec-head">
-        <div class="sec-index">伍 · 档案</div>
-        <h2 class="sec-title">项目档案</h2>
-      </div>
-      <div class="archive-grid">
-        <div class="arc-item"><div class="k">项目名称</div><div class="v">鼓舞（凉州攻鼓子）</div></div>
-        <div class="arc-item"><div class="k">项目编号</div><div class="v">Ⅲ‑42（第二批国家级非遗）</div></div>
-        <div class="arc-item"><div class="k">所属地区</div><div class="v">甘肃省武威市凉州区四坝镇</div></div>
-        <div class="arc-item"><div class="k">保护单位</div><div class="v">凉州区文化馆</div></div>
-        <div class="arc-item"><div class="k">国家级传承人</div><div class="v">杨门元</div></div>
-        <div class="arc-item"><div class="k">艺术类别</div><div class="v">传统舞蹈 · 民间鼓乐舞蹈</div></div>
-      </div>
-      <div class="finale">
-        <p>听到攻鼓子，便想起武威</p>
-        <p class="sub">凉州攻鼓子 · 千年鼓魂，薪火相传</p>
-      </div>
-      <button class="back-catalog" data-goto="p0c">← 返回目录</button>
-    </div>
-  </section>
-</div>
-
-<nav class="dots" id="dots" aria-label="页面导航"></nav>
-<div class="page-nav">
-  <button id="prevBtn" aria-label="上一页">‹</button>
-  <button id="nextBtn" aria-label="下一页">›</button>
-</div>
-
-<audio id="hitAudio" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PzJwbThv7o1eXTxevhucvp2fnSb" preload="auto">
-<audio id="grooveAudio" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MwZ3bX4Toozp4FxusvCcpcNuntf" preload="auto">
-
-<div class="mask" id="infoMask">
-  <div class="panel info">
-    <h3 id="infoTitle"></h3>
-    <div class="info-img" id="infoImg" hidden></div>
-    <div class="info-body" id="infoBody"></div>
-    <button class="btn btn-primary close-btn" id="infoClose">知道了</button>
+  <div class="dots" id="dots"></div>
+  <div class="nav">
+    <button onclick="prevPage()">上一页</button>
+    <button onclick="nextPage()">下一页</button>
   </div>
-</div>
 
-<div class="mask" id="mask">
-  <div class="panel">
-    <div class="sec-index">击鼓战报</div>
-    <div class="rank" id="rank"></div>
-    <p id="rankDesc"></p>
-    <div class="score">本局得分：<span id="finalScore">0</span> · 最高连击：<span id="maxCombo">0</span> · 命中 <span id="hitCount">0</span> 鼓</div>
-    <div class="panel-actions">
-      <button class="btn btn-ghost" id="listenBtn">聆听真实鼓乐</button>
-      <button class="btn btn-primary" id="againBtn">再来一局</button>
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">×</button>
+      <h3 id="mTitle"></h3>
+      <p id="mText"></p>
     </div>
   </div>
 </div>
 
 <script>
-(function(){
-  var INFO_MAP={
-    hantei:{t:'汉代前后 · 军旅乐舞雏形',b:'<p>攻鼓子最早是古代生活在河西地区的月氏、乌孙等少数民族的鼓乐舞，已有近两千年历史。</p><p>少数民族素来骁勇善战、能歌善舞，专家考证其为汉唐军旅出征乐舞的遗存，动作与气势都来自军阵与祭祀中的出征乐舞。</p>'},
-    tangwu:{t:'唐 · 五代 · 多民族乐舞交融',b:'<p>四坝镇自汉初至唐、五代都是北方众多少数民族居住地，多民族乐舞在此长期交融。</p><p>攻鼓子与大唐出征军歌颇有渊源，是西域乐舞与中原乐舞并蓄而生的独特西部鼓舞艺术。</p>'},
-    mingdai:{t:'明代以后 · 融入凉州社火',b:'<p>明朝以后，山西、江浙等地汉人迁入，中原民俗与当地乐舞相互结合。</p><p>攻鼓子由此成为凉州社火中耀人眼目的节目。每逢春节闹社火，鼓手走街串巷、围圈攻阵，成为民间节庆的核心表演。</p>'},
-    n1986:{t:'1986 年 · 收入民族民间舞蹈集成',b:'<p>攻鼓子被国家文化部、国家民族事务委员会及中国舞蹈家协会联合编纂的《中国民族民间舞蹈集成》一书收录。</p><p>这标志着这一民间技艺得到系统的挖掘、整理与文字记录，为后续传承打下基础。</p>'},
-    n1996:{t:'1996 年 · 全国群星艺术节银奖',b:'<p>1996 年 9 月，凉州攻鼓子参加文化部举办的第六届全国群星艺术节民间鼓舞大赛，获得银奖。</p><p>西部鼓魂由此在全国性舞台上崭露头角，让更多人认识到凉州鼓舞的独特魅力。</p>'},
-    n2008:{t:'2008 年 · 列入国家级非遗',b:'<p>2008 年，凉州攻鼓子被国务院公布为第二批国家级非物质文化遗产，项目类别为传统舞蹈，编号 Ⅲ‑42。</p><p>保护单位为凉州区文化馆；杨门元被确定为国家级传承人，杨万柱、杨万平被确定为省级传承人。</p>'},
-    hat:{t:'黑幞帽 · 雉翎',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ga6hbOh4BozArKxxb5fcTf4MnTb',cap:'黑幞帽、雉翎与纸花头饰特写',b:'<p>表演者头戴在帽顶两角留孔的黑幞帽，左右两侧各插一根野雉（野鸡）翎，白色扇形纸花插在勒头带的左、中、右三边。</p><p>起势时翎羽与纸花随衣袖一同扬起，剽悍之中带着几分灵动。</p>'},
-    dress:{t:'十三太保衣 · 装束部件',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SvipbnBxeoRganxYaZAc4jALnhd',cap:'黑色夸衣、灯笼裤与快靴的上身装束',b:'<p>身穿黑色「十三太保衣」夸衣，袖口、裤脚扎成灯笼状，足蹬黑色快靴；脸上涂厚脂粉，眉毛粗而上翘。</p><p>一身黑衣在当地有沙漠「黑旋风」之誉，舞者一起势，袖子和裤子被风灌满，纸花折扇般展开。</p>'},
-    drum:{t:'腰挎红鼓 · 双手握槌',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SQzibEmDqoWWRkx8ejTcvy4qnMh',cap:'腰挎红鼓、双手握槌的道具装束',b:'<p>舞者腰间挎红色鼓子，双手各握一根鼓槌。鼓与舞结合，人和魂交融。</p><p>步伐、速度与鼓点相互配合，一起势便排山倒海、雷霆万钧，尽显将士冲锋陷阵的豪迈气势。</p>'},
-    group:{t:'两人一对 · 八人一组',b:'<p>表演者均为男性，人数几十至数百不等。两人为一对、八人为一组，「头鼓」居中，其余鼓手围绕进退。</p><p>队伍往返冲刺五六次，步伐、速度与鼓点相互结合，外围鼓手转圈配合，气势宏伟、节奏明快。</p>'},
-    liangzu:{t:'阵形 · 两足对垒',svg:'<svg viewBox="0 0 160 104" xmlns="http://www.w3.org/2000/svg"><g stroke="#C88A3D" stroke-width="1.6" fill="none"><line x1="50" y1="52" x2="72" y2="52"/><line x1="110" y1="52" x2="88" y2="52"/><polygon points="72,52 65,48 65,56" fill="#C88A3D" stroke="none"/><polygon points="88,52 95,48 95,56" fill="#C88A3D" stroke="none"/></g><g fill="#B3281E" stroke="#F7EEDD" stroke-width="1.5"><circle cx="28" cy="30" r="6.5"/><circle cx="28" cy="52" r="6.5"/><circle cx="28" cy="74" r="6.5"/><circle cx="132" cy="30" r="6.5"/><circle cx="132" cy="52" r="6.5"/><circle cx="132" cy="74" r="6.5"/></g></svg>',b:'<p>两队鼓手两两相对、如两军对阵，步伐沉稳、鼓点交错，呈现将士列阵对峙、蓄势待发的场面。</p>'},
-    zhanshi:{t:'阵形 · 展示三军',svg:'<svg viewBox="0 0 160 104" xmlns="http://www.w3.org/2000/svg"><g stroke="#C88A3D" stroke-width="1.6" fill="none"><line x1="80" y1="64" x2="80" y2="82"/><polygon points="80,82 76,75 84,75" fill="#C88A3D" stroke="none"/></g><g fill="#B3281E" stroke="#F7EEDD" stroke-width="1.5"><circle cx="24" cy="52" r="6.5"/><circle cx="45.6" cy="52" r="6.5"/><circle cx="67.2" cy="52" r="6.5"/><circle cx="88.8" cy="52" r="6.5"/><circle cx="110.4" cy="52" r="6.5"/><circle cx="132" cy="52" r="6.5"/></g></svg>',b:'<p>队伍展开横排，依次展示三军威仪，鼓队整齐推进，队形开阔，气势恢宏。</p>'},
-    menghou:{t:'阵形 · 四门斗敌',svg:'<svg viewBox="0 0 160 104" xmlns="http://www.w3.org/2000/svg"><g stroke="#C88A3D" stroke-width="1.6" fill="none"><line x1="62" y1="30" x2="74" y2="44"/><line x1="98" y1="30" x2="86" y2="44"/><line x1="62" y1="74" x2="74" y2="60"/><line x1="98" y1="74" x2="86" y2="60"/><line x1="30" y1="38" x2="68" y2="48"/><line x1="130" y1="38" x2="92" y2="48"/><line x1="30" y1="66" x2="68" y2="56"/><line x1="130" y1="66" x2="92" y2="56"/></g><g fill="#B3281E" stroke="#F7EEDD" stroke-width="1.5"><circle cx="80" cy="52" r="7"/><circle cx="62" cy="22" r="6"/><circle cx="98" cy="22" r="6"/><circle cx="62" cy="82" r="6"/><circle cx="98" cy="82" r="6"/><circle cx="22" cy="38" r="6"/><circle cx="22" cy="66" r="6"/><circle cx="138" cy="38" r="6"/><circle cx="138" cy="66" r="6"/></g></svg>',b:'<p>鼓手分向四方，模拟四面受敌、轮番攻战的队形，进退攻守变化分明，呼应古代军阵战法。</p>'},
-    denggao:{t:'阵形 · 登高望远',svg:'<svg viewBox="0 0 160 104" xmlns="http://www.w3.org/2000/svg"><g fill="#B3281E" stroke="#F7EEDD" stroke-width="1.5"><circle cx="52" cy="26" r="6.5"/><circle cx="80" cy="20" r="6.5"/><circle cx="108" cy="26" r="6.5"/><circle cx="42" cy="52" r="6.5"/><circle cx="80" cy="52" r="6.5"/><circle cx="118" cy="52" r="6.5"/><circle cx="32" cy="76" r="6.5"/><circle cx="80" cy="82" r="6.5"/><circle cx="128" cy="76" r="6.5"/></g></svg>',b:'<p>队伍层层拔高、前后错落，如将士登高瞭望敌情，动作舒展、视野开阔，刚劲中见挺拔。</p>'},
-    lianhua:{t:'阵形 · 套莲花',svg:'<svg viewBox="0 0 160 104" xmlns="http://www.w3.org/2000/svg"><g stroke="#C88A3D" stroke-width="1.6" fill="none"><path d="M 112 52 A 32 32 0 1 1 80 20"/><polygon points="80,20 75,27 85,27" fill="#C88A3D" stroke="none"/></g><g fill="#B3281E" stroke="#F7EEDD" stroke-width="1.5"><circle cx="80" cy="52" r="6.5"/><circle cx="112" cy="52" r="6"/><circle cx="102.6" cy="74.6" r="6"/><circle cx="80" cy="84" r="6"/><circle cx="57.4" cy="74.6" r="6"/><circle cx="48" cy="52" r="6"/><circle cx="57.4" cy="29.4" r="6"/><circle cx="102.6" cy="29.4" r="6"/></g></svg>',b:'<p>鼓手旋转穿插，队形层层套叠，形如莲花绽放，在刚劲的鼓点中透出灵巧与变换。</p>'},
-    guazhen:{t:'阵形 · 挂阵',svg:'<svg viewBox="0 0 160 104" xmlns="http://www.w3.org/2000/svg"><g fill="#B3281E" stroke="#F7EEDD" stroke-width="1.5"><circle cx="40" cy="30" r="6.5"/><circle cx="80" cy="30" r="6.5"/><circle cx="120" cy="30" r="6.5"/><circle cx="40" cy="52" r="6.5"/><circle cx="80" cy="52" r="6.5"/><circle cx="120" cy="52" r="6.5"/><circle cx="40" cy="74" r="6.5"/><circle cx="80" cy="74" r="6.5"/><circle cx="120" cy="74" r="6.5"/></g></svg>',b:'<p>队伍布成阵形后定点造型，如战阵挂列；静止之间仍蓄着冲锋之势，张力十足。</p>'},
-    zhanzhi:{t:'非遗 + 展示展演',b:'<p>组织文艺工作者将现代元素与传统文化有机结合，以四坝攻鼓子为素材创作，由凉州攻鼓子艺术团为演出班底。</p><p>用现代舞台艺术为非遗赋能，实现传统民间艺术的舞台化升级与跨地域传播。</p>'},
-    tuijie:{t:'非遗 + 社会推介',b:'<p>先后赴陕西、成都、淮阳、新疆等地参加中国非遗日展演、第八届中国成都国际非遗节开幕式展演及天府大巡游、中原古韵淮阳非遗展演、中国新疆民间文化季等活动。</p><p>并借助《我的故事我的城》纪录片拍摄、东方甄选直播等新媒体渠道，使传统鼓乐与现代传播形成共振。</p>'},
-    wenlv:{t:'非遗 + 文化旅游',b:'<p>在市文旅局组织下赴天水、金昌等地旅游推介，到西北师大、兰州城市学院、河西学院及张掖七彩丹霞、焉支山等高校景区巡演。</p><p>开展「非遗进景区」，走进白塔寺、沙漠公园等景点，以文化引流武威，探索文化价值向经济价值转化。</p>'},
-    xiaoyuan:{t:'非遗 + 学校传播',b:'<p>通过「师徒制 + 校园传承」、开办弟子班构建梯队化传承，以职业院校专业培养与中小学兴趣培养双轨机制推进美育实践。</p><p>先后为武威职业学院、永昌镇山高小学、四坝中学等组建少年攻鼓子队，累计培养少年鼓手近千名。</p>'},
-    shanhua:{t:'山花奖详情',b:'<p>广场舞《凉州攻鼓子》由凉州攻鼓子艺术团为演出班底创作，获第十五届中国民间文艺山花奖「优秀民间艺术表演作品」大奖。</p><p>这是武威市第一次获得的全国性文艺大奖，也是国家级非遗项目走向全国的一次成功创举和精彩传承。</p>'},
-    guwa:{t:'少年鼓娃详情',b:'<p>付泓编导的《凉州鼓娃》获全国青少年美育示范展演银奖。</p><p>武威职业学院《凉州攻鼓子》获甘肃省第二届「黄炎培杯」中华职业教育非遗创新大赛暨非遗职业教育成果展示会一等奖，攻鼓子后继有人。</p>'}
-  };
+const pages=[...document.querySelectorAll('.page')];
+let cur=0;
+const dotsBox=document.getElementById('dots');
+pages.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=()=>go(i);
+  dotsBox.appendChild(d);
+});
+function go(i){
+  if(i===5) resetGame();
+  pages[cur].classList.remove('active');
+  cur=i;
+  pages[cur].classList.add('active');
+  [...dotsBox.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+}
+function nextPage(){ if(cur<pages.length-1) go(cur+1); }
+function prevPage(){ if(cur>0) go(cur-1); }
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') nextPage();
+  if(e.key==='ArrowLeft') prevPage();
+});
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){ dx<0?nextPage():prevPage(); }
+});
 
-  var pages=[].slice.call(document.querySelectorAll('.page'));
-  var dotsBox=document.getElementById('dots');
-  var prevBtn=document.getElementById('prevBtn');
-  var nextBtn=document.getElementById('nextBtn');
-  var labels=['首页','目录','渊源','表演','新生','互动','档案'];
-  var cur=0, lock=false;
+function openModal(t,x){
+  document.getElementById('mTitle').textContent=t;
+  document.getElementById('mText').textContent=x;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('show'); }
 
-  pages.forEach(function(_,i){
-    var b=document.createElement('button');
-    b.setAttribute('aria-label',labels[i]);
-    b.addEventListener('click',function(){go(i);});
-    dotsBox.appendChild(b);
-  });
-  var dots=[].slice.call(dotsBox.children);
+/* 小游戏：光点从上方垂直落到所选鼓圆心 */
+let raf=null, timer=null, running=false;
+let score=0, combo=0, timeLeft=20;
+let target=-1, lightY=0, lightX=0, speed=3.2;
+const light=document.getElementById('light');
+const arena=document.getElementById('arena');
+const drums=[...document.querySelectorAll('.drum')];
 
-  function go(i){
-    if(lock) return;
-    i=Math.max(0,Math.min(pages.length-1,i));
-    if(i===cur) return;
-    lock=true;
-    pages[cur].classList.remove('active');
-    dots[cur].classList.remove('on');
-    cur=i;
-    pages[cur].classList.add('active');
-    dots[cur].classList.add('on');
-    prevBtn.disabled=(cur===0);
-    nextBtn.disabled=(cur===pages.length-1);
-    setTimeout(function(){lock=false;},480);
+function toast(t){
+  const el=document.getElementById('toast');
+  el.textContent=t;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.classList.remove('show'),700);
+}
+function resetGame(){
+  stopLoop();
+  running=false;
+  score=0;combo=0;timeLeft=20;target=-1;lightY=0;
+  document.getElementById('score').textContent=0;
+  document.getElementById('combo').textContent=0;
+  document.getElementById('time').textContent=20;
+  light.style.display='none';
+  document.getElementById('overlay').style.display='flex';
+  document.getElementById('ovTitle').textContent='准备落鼓';
+  document.getElementById('ovText').textContent='光点落到鼓面时敲响对应鼓';
+  document.getElementById('startBtn').textContent='开始';
+}
+function quitGame(){
+  resetGame();
+  go(1);
+}
+function startGame(){
+  score=0;combo=0;timeLeft=20;
+  document.getElementById('overlay').style.display='none';
+  running=true;
+  tickTime();
+  spawn();
+  loop();
+}
+function tickTime(){
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    timeLeft--;
+    document.getElementById('time').textContent=timeLeft;
+    if(timeLeft<=0) endGame();
+  },1000);
+}
+function spawn(){
+  target=Math.floor(Math.random()*3);
+  const r=arena.getBoundingClientRect();
+  const dr=drums[target].getBoundingClientRect();
+  lightX=dr.left-r.left+dr.width/2-11;
+  lightY=-24;
+  speed=2.6+Math.random()*1.6;
+  light.style.display='block';
+  light.style.left=lightX+'px';
+  light.style.top=lightY+'px';
+}
+function loop(){
+  if(!running) return;
+  lightY+=speed;
+  light.style.top=lightY+'px';
+  const r=arena.getBoundingClientRect();
+  const dr=drums[target].getBoundingClientRect();
+  const centerY=dr.top-r.top+dr.height/2;
+  // 到达鼓面中心附近判定窗口
+  if(lightY>=centerY-46 && lightY<=centerY+46){
+    // 等待玩家点击；若越过则落空
   }
-  dots[0].classList.add('on');
-  prevBtn.disabled=true;
-  prevBtn.addEventListener('click',function(){go(cur-1);});
-  nextBtn.addEventListener('click',function(){go(cur+1);});
-
-  document.addEventListener('click',function(e){
-    var back=e.target.closest('.back-catalog');
-    if(back){
-      var bTarget=document.getElementById(back.getAttribute('data-goto'));
-      if(bTarget){ var bIdx=pages.indexOf(bTarget); if(bIdx>=0) go(bIdx); }
-      return;
-    }
-    var item=e.target.closest('.catalog-item');
-    if(!item) return;
-    var target=document.getElementById(item.getAttribute('data-target'));
-    if(!target) return;
-    var idx=pages.indexOf(target);
-    if(idx>=0) go(idx);
-  });
-
-  document.addEventListener('keydown',function
+  if(lightY>centerY+46){
+    combo=0;
+    document.getElementById('combo').textContent=0;
+    toast('落空');
+    spawn();
+  }
+  raf=requestAnimationFrame(loop);
+}
+function hit(i){
+  if(!running) return;
+  if(i!==target){
+    combo=0;
+    document.getElementById('combo').textContent=0;
+    toast('错鼓');
+    return;
+  }
+  const r=arena.getBoundingClientRect();
+  const dr=drums[i].getBoundingClientRect();
+  const centerY=dr.top-r.top+dr.height/2;
+  const dist=Math.abs(lightY-centerY);
+  if(dist<=24){
+    score+=12; combo++; toast('完美 12');
+  }else if(dist<=46){
+    score+=6; combo++; toast('踩准 6');
+  }else{
+    combo=0; toast('时机不对');
+  }
+  document.getElementById('score').textContent=score;
+  document.getElementById('combo').textContent=combo;
+  spawn();
+}
+function endGame(){
+  running=false;
+  stopLoop();
+  light.style.display='none';
+  const ov=document.getElementById('overlay');
+  ov.style.display='flex';
+  document.getElementById('ovTitle').textContent='鼓点收束';
+  let rank='初学击鼓';
+  if(score>=120) rank='攻鼓传人';
+  else if(score>=70) rank='鼓阵好手';
+  else if(score>=30) rank='渐入鼓韵';
+  document.getElementById('ovText').textContent='得分 '+score+'｜'+rank;
+  document.getElementById('startBtn').textContent='再来一次';
+}
+function stopLoop(){
+  cancelAnimationFrame(raf);
+  clearInterval(timer);
+}
+</script>
+</body>
+</html>
